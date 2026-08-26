@@ -1,4 +1,5 @@
 import argparse
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from ..command_base import Command
 from ...utils.logger import get_logger
@@ -35,13 +36,11 @@ class VersionCommand(Command):
         self.logger.info("Dependencies:")
 
         try:
-            import locust
-            self.logger.info(f"  • locust: {locust.__version__}")
-        except ImportError:
+            self.logger.info(f"  • locust: {version('locust')}")
+        except PackageNotFoundError:
             self.logger.info("  • locust: not installed")
 
         try:
-            import azure.identity
-            self.logger.info(f"  • azure-identity: {azure.identity.__version__}")
-        except (ImportError, AttributeError):
+            self.logger.info(f"  • azure-identity: {version('azure-identity')}")
+        except PackageNotFoundError:
             self.logger.info("  • azure-identity: not installed")
