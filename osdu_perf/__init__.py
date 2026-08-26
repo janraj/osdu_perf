@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from .utils.environment import detect_environment
 
 
-__version__ = "1.0.53"
+__version__ = "1.0.54"
 __author__ = "Janraj CJ"
 __email__ = "janrajcj@microsoft.com"
 
